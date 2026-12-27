@@ -1,0 +1,130 @@
+[
+  {
+    "id": "network-intrusion-detection",
+    "category": "cybersecurity",
+    "type": "MSc dissertation",
+    "title": "Network intrusion detection with XGBoost",
+    "summary": "Trained and benchmarked models to classify benign network flows and multiple classes of malicious traffic.",
+    "stack": ["Python", "XGBoost", "CIC-IDS2017"],
+    "architecture": "CIC-IDS2017 flow data → Python classification pipeline → model comparison → per-class evaluation.",
+    "work": [
+      "Addressed class imbalance and benchmarked XGBoost against Random Forest and other classifiers.",
+      "Reviewed confusion matrices and per-class precision and recall to find where models missed or misclassified traffic."
+    ],
+    "outcome": "Reported a macro F1 of 0.98 on the dissertation’s benchmark test split."
+  },
+  {
+    "id": "soc-alert-triage",
+    "category": "cybersecurity",
+    "type": "SOC training lab",
+    "title": "SOC alert triage and investigation",
+    "summary": "Investigated phishing, suspicious PowerShell activity and authentication alerts in simulated SOC queues.",
+    "stack": ["TryHackMe", "LetsDefend", "Windows logs"],
+    "architecture": "Simulated alert → endpoint and network evidence → indicator assessment → analyst notes and escalation decision.",
+    "work": [
+      "Correlated available endpoint and network events to establish a timeline and assess indicators of compromise.",
+      "Documented the evidence, remaining questions and rationale for escalation in analyst notes."
+    ],
+    "outcome": "Produced investigation notes and escalation decisions for simulated cases."
+  },
+  {
+    "id": "identity-monitoring",
+    "category": "cybersecurity",
+    "type": "Home lab",
+    "title": "Windows authentication monitoring",
+    "summary": "Built a Windows domain lab and used Splunk to review authentication activity alongside account and policy changes.",
+    "stack": ["Active Directory", "Group Policy", "Splunk"],
+    "architecture": "Windows Server domain and client VMs → Windows authentication events → Splunk searches.",
+    "work": [
+      "Configured a test domain with accounts, permissions and client virtual machines.",
+      "Practised configuring password and account lockout policies through Group Policy and interpreting Windows authentication events."
+    ],
+    "outcome": "Connected Windows administration activity to the authentication evidence available to an analyst."
+  },
+  {
+    "id": "siem-and-case-management",
+    "category": "cybersecurity",
+    "type": "Home lab",
+    "title": "SIEM and case management",
+    "summary": "Worked through log ingestion, alert enrichment and investigation handover in a defensive home lab.",
+    "stack": ["Wazuh", "TheHive", "Log analysis"],
+    "architecture": "Lab telemetry → Wazuh alerts → evidence review and enrichment → TheHive case notes.",
+    "work": [
+      "Practised reviewing ingested events and gathering additional context for alert triage.",
+      "Recorded investigation findings, escalation notes and follow-up actions in a case report."
+    ],
+    "outcome": "Documented the analyst workflow from the original alert to case handover."
+  },
+  {
+    "id": "host-telemetry",
+    "category": "cybersecurity",
+    "type": "MSc laboratory",
+    "title": "Linux host telemetry and dashboards",
+    "summary": "Collected Linux audit events and built Kibana dashboards for host activity review.",
+    "stack": ["Auditbeat", "Elasticsearch", "Kibana", "Linux"],
+    "architecture": "Linux host audit activity → Auditbeat → Elasticsearch → Kibana dashboards.",
+    "work": [
+      "Used Auditbeat to collect audit events and reviewed event fields and timestamps in Kibana.",
+      "Built dashboards to explore host activity and used Linux command-line tools to check local system context."
+    ],
+    "outcome": "Built a dashboard for reviewing ingested audit activity in an academic lab."
+  },
+  {
+    "id": "digital-forensics",
+    "category": "cybersecurity",
+    "type": "MSc laboratory",
+    "title": "Digital forensics and timeline analysis",
+    "summary": "Worked across live response, Linux memory collection and disk timeline analysis in incident investigation coursework.",
+    "stack": ["FIRE", "Autopsy", "The Sleuth Kit", "LiME"],
+    "architecture": "Lab host or disk image → live response, memory acquisition or file-system review → investigation timeline.",
+    "work": [
+      "Used FIRE for live analysis and LiME for Linux memory acquisition in lab exercises.",
+      "Reviewed disk artefacts and built timelines using Autopsy and The Sleuth Kit."
+    ],
+    "outcome": "Practised selecting and interpreting evidence sources for an incident investigation."
+  },
+  {
+    "id": "ordering-platform",
+    "category": "web",
+    "type": "Full-stack application",
+    "title": "QR ordering and staff management",
+    "summary": "Built a web app that connects customer QR ordering and pre-orders with a staff dashboard.",
+    "stack": ["Angular", "TypeScript", "Cloudflare Workers", "D1", "Node.js"],
+    "architecture": "Angular client → Workers API → D1 (SQLite). Staff use the same application to manage orders and the catalogue.",
+    "work": [
+      "Implemented table ordering, pre-orders, customer tracking and staff-managed fulfilment workflows.",
+      "Built catalogue management for categories, menu items, configurable options and image uploads.",
+      "Added browser notifications for new orders, database migrations and Node.js integration tests for checkout, staff sessions and order workflows."
+    ],
+    "outcome": "Delivered the ordering and staff workflows with test tooling and Wrangler deployment scripts."
+  },
+  {
+    "id": "event-ticketing",
+    "category": "web",
+    "type": "Full-stack application",
+    "title": "Event ticketing and check-in",
+    "summary": "Built digital and printable ticket workflows, administrative verification and camera-based QR validation.",
+    "stack": ["JavaScript", "Cloudflare Workers", "QR codes", "PDF", "Google Apps Script"],
+    "architecture": "Buyer submission → admin verification → electronic or printable ticket → separate staff scanning workflows.",
+    "work": [
+      "Implemented buyer submissions, manual payment verification and ticket delivery through an email integration.",
+      "Built administrative controls and separate validation workflows for event entry and on-site redemption.",
+      "Added repeatable batches of printable tickets with detachable stubs, plus a draw workflow supporting both ticket formats."
+    ],
+    "outcome": "Supported digital and physical ticket operations from verification through check-in."
+  },
+  {
+    "id": "service-website",
+    "category": "web",
+    "type": "Static website",
+    "title": "Service business website",
+    "summary": "Built a responsive website with a custom domain, enquiry flow and search-friendly page metadata.",
+    "stack": ["HTML", "CSS", "GitHub Pages", "Formspree", "DNS"],
+    "architecture": "Responsive static pages → GitHub Pages via custom DNS → hosted enquiry form.",
+    "work": [
+      "Designed mobile-friendly service pages with clear enquiry actions and an integrated contact form.",
+      "Configured custom-domain DNS and GitHub Pages deployment, and added basic on-page SEO."
+    ],
+    "outcome": "Delivered a low-maintenance static site with a working enquiry path."
+  }
+]
