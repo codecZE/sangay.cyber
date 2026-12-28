@@ -207,7 +207,8 @@ export class Portfolio {
     }
   }
 
-  openProject(project: Project, dialog: HTMLDialogElement): void {
+  openProject(project: Project, dialog: HTMLDialogElement, trigger: HTMLButtonElement): void {
+    trigger.focus({ preventScroll: true });
     this.selectedProject.set(project);
     dialog.showModal();
   }
