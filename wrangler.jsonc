@@ -1,11 +1,18 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "sangay-cyber",
+  "name": "sangay",
   "main": "server/worker.mjs",
   "compatibility_date": "2026-04-30",
   "compatibility_flags": ["nodejs_compat"],
+  "ratelimits": [
+    {
+      "name": "SEARCH_RATE_LIMITER",
+      "namespace_id": "2681228",
+      "simple": { "limit": 8, "period": 60 },
+    },
+  ],
   "assets": {
     "directory": "./dist/portfolio/browser",
-    "run_worker_first": ["/api", "/api/*"]
-  }
+    "run_worker_first": ["/api", "/api/*"],
+  },
 }

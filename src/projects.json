@@ -11,7 +11,7 @@
       "Addressed class imbalance and benchmarked XGBoost against Random Forest and other classifiers.",
       "Reviewed confusion matrices and per-class precision and recall to find where models missed or misclassified traffic."
     ],
-    "outcome": "Reported a macro F1 of 0.98 on the dissertation’s benchmark test split."
+    "outcome": "Reported a macro F1 of 0.98 on the benchmark test split."
   },
   {
     "id": "soc-alert-triage",

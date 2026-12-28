@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .angular/
+.blog-build/
 .wrangler/
 .env*
 .dev.vars*

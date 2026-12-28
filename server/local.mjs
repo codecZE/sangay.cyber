@@ -5,12 +5,18 @@ import { fileURLToPath } from 'node:url';
 import worker from './worker.mjs';
 
 const root = fileURLToPath(new URL('../dist/portfolio/browser', import.meta.url));
+const workerEnv = { SERPER_API_KEY: process.env.SERPER_API_KEY };
 const mime = new Map([
   ['.html', 'text/html; charset=utf-8'],
   ['.css', 'text/css; charset=utf-8'],
   ['.js', 'text/javascript; charset=utf-8'],
   ['.svg', 'image/svg+xml'],
   ['.png', 'image/png'],
+  ['.jpg', 'image/jpeg'],
+  ['.jpeg', 'image/jpeg'],
+  ['.webp', 'image/webp'],
+  ['.avif', 'image/avif'],
+  ['.gif', 'image/gif'],
 ]);
 
 await readFile(resolve(root, 'index.html')).catch((error) => {
@@ -22,7 +28,7 @@ const server = createServer(async (request, reply) => {
   try {
     const url = new URL(request.url, 'http://localhost');
     if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
-      const response = await worker.fetch(new Request(url, { method: request.method }));
+      const response = await worker.fetch(new Request(url, { method: request.method }), workerEnv);
       reply.writeHead(response.status, Object.fromEntries(response.headers));
       reply.end(await response.text());
       return;
@@ -34,7 +40,8 @@ const server = createServer(async (request, reply) => {
     }
 
     const pathname = decodeURIComponent(url.pathname);
-    const asset = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
+    const assetPath = pathname.endsWith('/') ? pathname + 'index.html' : pathname;
+    const asset = resolve(root, '.' + assetPath);
     if (!asset.startsWith(root + sep)) {
       reply.writeHead(404).end();
       return;

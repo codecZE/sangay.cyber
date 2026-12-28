@@ -15,7 +15,10 @@
             "index": "src/index.html",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.json",
-            "assets": [{"glob": "**/*", "input": "public"}],
+            "assets": [
+              {"glob": "**/*", "input": "public"},
+              {"glob": "**/*.html", "input": ".blog-build/pages", "output": "blog"}
+            ],
             "styles": ["src/styles.css"],
             "outputHashing": "all",
             "optimization": {"scripts": true, "styles": true, "fonts": false},

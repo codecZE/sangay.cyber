@@ -1,9 +1,13 @@
 import projects from '../src/projects.json' with { type: 'json' };
+import { googleSearch } from './search.mjs';
 
 export default {
-  fetch(request) {
-    const path = new URL(request.url).pathname;
-    if (path !== '/api/projects') {
+  fetch(request, env = {}) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/search') {
+      return googleSearch(request, url.searchParams.get('q')?.trim(), env);
+    }
+    if (url.pathname !== '/api/projects') {
       return Response.json({ error: 'Not found' }, { status: 404 });
     }
 
