@@ -223,7 +223,9 @@
   <div #reveal class="wrap footer-row"><span>© Sangay Thinley</span><a href="#about">Back to top</a></div>
 </footer>
 
-<dialog #projectDialog class="project-dialog panel" aria-labelledby="dialog-title" (close)="selectedProject.set(null)">
+<dialog #projectDialog class="project-dialog panel" aria-labelledby="dialog-title" closedby="any"
+  (pointerdown)="handleProjectBackdrop($event, projectDialog)" (click)="handleProjectBackdrop($event, projectDialog)"
+  (close)="selectedProject.set(null)">
   @if (selectedProject(); as project) {
     <p class="kicker cyan">{{ project.type }}</p>
     <h2 id="dialog-title">{{ project.title }}</h2>

@@ -108,6 +108,7 @@ export class Portfolio {
   private readonly revealed = new WeakSet<HTMLElement>();
   private readonly http = inject(HttpClient);
   readonly selectedProject = signal<Project | null>(null);
+  private projectBackdropPressed = false;
   readonly terminalHistory = signal<(TerminalResult & { id: number; command: string })[]>([]);
   private readonly commandHistory: string[] = [];
   private historyIndex = 0;
@@ -208,9 +209,29 @@ export class Portfolio {
   }
 
   openProject(project: Project, dialog: HTMLDialogElement, trigger: HTMLButtonElement): void {
+    this.projectBackdropPressed = false;
     trigger.focus({ preventScroll: true });
     this.selectedProject.set(project);
     dialog.showModal();
+  }
+
+  handleProjectBackdrop(event: MouseEvent, dialog: HTMLDialogElement): void {
+    // Older browsers ignore the dialog's closedby attribute.
+    if ('closedBy' in dialog) return;
+
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    const onBackdrop = event.target === dialog && (
+      event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom
+    );
+
+    if (event.type === 'pointerdown') {
+      this.projectBackdropPressed = event.button === 0 && onBackdrop;
+      return;
+    }
+
+    const dismiss = this.projectBackdropPressed && onBackdrop;
+    this.projectBackdropPressed = false;
+    if (dismiss) dialog.close();
   }
 
   submitCommand(event: Event, input: HTMLInputElement, output: HTMLElement): void {
