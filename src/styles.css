@@ -249,8 +249,15 @@ nav a:hover, .site-footer a:hover { color: var(--cyan); }
 .blog-card time { color: var(--cyan); font: .8rem var(--mono); }
 .blog-card h3 { margin-block: .5rem; }
 .blog-card p { color: var(--muted); }
-.blog-card:is(:hover, :focus-within) { border-color: #22d3ee70; }
-.blog-card:is(:hover, :focus-within) h3 { color: var(--cyan); }
+#blog:focus,
+.blog-card a:focus { outline: none; }
+.blog-card a:hover h3 { color: var(--cyan); }
+#blog:focus-visible > h2,
+.blog-card a:focus-visible h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-underline-offset: .22em;
+}
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; }
 .contact p { margin-top: .7rem; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -387,7 +394,8 @@ body:has(.project-dialog[open]) { overflow: hidden; }
     .motion-enabled :is(.button, .motion-toggle, .filter, .terminal-controls button, .text-button, nav a, .brand, .footer-row a):hover:not(:active) {
       translate: 0 -2px;
     }
-    .motion-enabled :is(.highlight, .project-card, .stack-card, .timeline-card, .blog-card):hover {
+    .motion-enabled .blog-card:hover { translate: 0 -4px; }
+    .motion-enabled :is(.highlight, .project-card, .stack-card, .timeline-card):hover {
       translate: 0 -4px;
       border-color: color-mix(in srgb, var(--tone, var(--cyan)) 57%, transparent);
       box-shadow: 0 12px 34px -13px #06b6d453;
