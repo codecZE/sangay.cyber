@@ -1,6 +1,6 @@
 ---
 title: Inside the portfolio terminal
-date: 2026-12-28
+date: 2026-11-15
 summary: How the terminal brings project browsing and inline Google search into this portfolio.
 cover: /blog/images/portfolio-terminal.png
 coverAlt: The portfolio terminal showing the whoami command and its response.

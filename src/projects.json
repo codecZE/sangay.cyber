@@ -84,6 +84,22 @@
     "outcome": "Practised selecting and interpreting evidence sources for an incident investigation."
   },
   {
+    "id": "st-portfolio-website",
+    "category": "web",
+    "type": "Full-stack application",
+    "title": "ST portfolio website",
+    "summary": "Built this portfolio with filterable project case studies, an interactive terminal and a cursor-reactive network background.",
+    "stack": ["Angular 21", "TypeScript", "Cloudflare Workers", "Canvas 2D", "Serper API", "Wrangler"],
+    "architecture": "Cloudflare Workers serves the production Angular build and same-origin APIs for the project catalogue and web search. The browser reads a bundled catalogue if the project API is unavailable. Search requests go through the Worker to Serper.",
+    "work": [
+      "Built a responsive Angular 21 and TypeScript 5.9 interface with project filters and case-study dialogs.",
+      "Added a browser terminal with command history, Tab completion, section navigation and inline Google search results.",
+      "Implemented a cursor-reactive Canvas 2D background that resizes with the viewport and respects system reduced-motion preferences and the site’s pause control.",
+      "Kept the search API key in a Worker secret and rate-limited search requests. Used Node.js for local previews and Wrangler for deployment."
+    ],
+    "outcome": "Published a portfolio where visitors can explore cybersecurity labs, web projects and work experience by clicking through the site or using terminal commands."
+  },
+  {
     "id": "ordering-platform",
     "category": "web",
     "type": "Full-stack application",

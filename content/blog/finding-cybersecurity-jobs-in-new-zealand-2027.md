@@ -1,6 +1,6 @@
 ---
 title: Finding a cybersecurity job in New Zealand in 2027
-date: 2026-12-28
+date: 2026-12-20
 summary: An Auckland-focused guide to finding junior security roles, building evidence and getting interview-ready.
 cover: /blog/images/cybersecurity-jobs-nz-2027.webp
 coverAlt: A laptop and notebook on a desk overlooking the Auckland skyline at dusk.
