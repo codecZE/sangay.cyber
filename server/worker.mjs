@@ -1,6 +1,8 @@
 import projects from '../src/projects.json' with { type: 'json' };
 import { googleSearch } from './search.mjs';
 
+const projectCatalogue = JSON.stringify(projects);
+
 export default {
   fetch(request, env = {}) {
     const url = new URL(request.url);
@@ -18,7 +20,7 @@ export default {
       });
     }
 
-    return new Response(request.method === 'HEAD' ? null : JSON.stringify(projects), {
+    return new Response(request.method === 'HEAD' ? null : projectCatalogue, {
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
     });
   },

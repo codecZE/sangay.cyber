@@ -1,8 +1,6 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
   afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, signal, viewChild, viewChildren,
 } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
 import blogPosts from '../../.blog-build/posts.json';
 import projects from '../projects.json';
 import { animateNetwork } from './ambient-network';
@@ -106,7 +104,6 @@ export class Portfolio {
   private readonly networkCanvas = viewChild<ElementRef<HTMLCanvasElement>>('networkCanvas');
   private readonly revealTargets = viewChildren<ElementRef<HTMLElement>>('reveal');
   private readonly revealed = new WeakSet<HTMLElement>();
-  private readonly http = inject(HttpClient);
   readonly selectedProject = signal<Project | null>(null);
   private projectBackdropPressed = false;
   readonly terminalHistory = signal<(TerminalResult & { id: number; command: string })[]>([]);
@@ -121,10 +118,9 @@ export class Portfolio {
     { id: 'web', label: 'Web development' },
   ];
   readonly selectedCategory = signal<Category>('all');
-  readonly catalogue = signal<Project[]>(projects);
   readonly visibleProjects = computed(() => {
     const category = this.selectedCategory();
-    return this.catalogue().filter((project) => category === 'all' || project.category === category);
+    return category === 'all' ? projects : projects.filter((project) => project.category === category);
   });
 
   private readonly terminalCommands: ReadonlyMap<string, TerminalCommand> = new Map<string, TerminalCommand>([
@@ -282,17 +278,20 @@ export class Portfolio {
 
   private async searchGoogle(query: string): Promise<TerminalResult> {
     try {
-      const { results } = await firstValueFrom(this.http.get<{ results: WebResult[] }>('/api/search', {
-        params: { q: query },
-        timeout: 10_000,
-      }));
-      return { response: results.length ? 'Google results' : 'No matching results.', results };
-    } catch (error) {
-      const message = error instanceof HttpErrorResponse && typeof error.error?.error === 'string'
-        ? error.error.error
-        : 'Google search is temporarily unavailable.';
-      return { response: message, error: true };
+      const params = new URLSearchParams({ q: query });
+      const response = await fetch(`/api/search?${params}`, { signal: AbortSignal.timeout(10_000) });
+      const payload: { results?: WebResult[]; error?: string } | null = await response.json();
+      if (!response.ok && typeof payload?.error === 'string') {
+        return { response: payload.error, error: true };
+      }
+      if (response.ok && Array.isArray(payload?.results)) {
+        const { results } = payload;
+        return { response: results.length ? 'Google results' : 'No matching results.', results };
+      }
+    } catch {
+      // Network failures and responses that are not JSON use the same message.
     }
+    return { response: 'Google search is temporarily unavailable.', error: true };
   }
 
   resetHistoryCursor(): void {
@@ -331,7 +330,7 @@ export class Portfolio {
       return { response: 'Usage: projects [web|cyber]', error: true };
     }
     const category = topic === 'cyber' ? 'cybersecurity' : topic;
-    const titles = this.catalogue()
+    const titles = projects
       .filter((project) => !category || project.category === category)
       .map((project) => '• ' + project.title);
     return { response: titles.join('\n') || 'No projects in this category.' };
@@ -400,12 +399,6 @@ export class Portfolio {
         observer.disconnect();
         for (const animation of animations) animation.cancel();
       });
-    });
-
-    // Keep the bundled catalogue available if the API is temporarily unreachable.
-    this.http.get<Project[]>('/api/projects').subscribe({
-      next: (catalogue) => this.catalogue.set(catalogue),
-      error: () => {},
     });
   }
 }

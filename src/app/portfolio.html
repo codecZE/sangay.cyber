@@ -6,32 +6,63 @@
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="#about" aria-label="ST home">
-      <svg class="brand-icon" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false">
-        <rect class="brand-icon-frame" x=".5" y=".5" width="31" height="31" rx="6" fill="#10232b" stroke="#255363"/>
-        <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m10.5 12.7 4.7 3.3-4.7 3.3"/>
-          <path class="brand-icon-cursor" d="M17.7 20.4h4.8"/>
+      <svg
+        class="brand-icon"
+        viewBox="0 0 32 32"
+        width="34"
+        height="34"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect
+          class="brand-icon-frame"
+          x=".5"
+          y=".5"
+          width="31"
+          height="31"
+          rx="6"
+          fill="#10232b"
+          stroke="#255363"
+        />
+        <g
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.55"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m10.5 12.7 4.7 3.3-4.7 3.3" />
+          <path class="brand-icon-cursor" d="M17.7 20.4h4.8" />
         </g>
       </svg>
       <span class="cyan">ST</span>
     </a>
     <div class="header-controls">
       @if (!reducedMotion()) {
-        <button class="motion-toggle" type="button" (click)="toggleMotion()">
-          {{ motionPaused() ? 'Resume motion' : 'Pause motion' }}
-        </button>
+      <button class="motion-toggle" type="button" (click)="toggleMotion()">
+        {{ motionPaused() ? 'Resume motion' : 'Pause motion' }}
+      </button>
       }
-      <button class="menu-toggle" type="button" aria-controls="site-nav"
-        [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="site-nav"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="menuOpen.set(!menuOpen())"
+      >
         {{ menuOpen() ? 'Close menu' : 'Menu' }}
       </button>
     </div>
     <nav id="site-nav" aria-label="Main navigation" [class.open]="menuOpen()">
       @for (link of navigation; track link.id) {
-        <a [href]="'#' + link.id" (click)="menuOpen.set(false)">{{ link.label }}</a>
+      <a [href]="'#' + link.id" (click)="menuOpen.set(false)"
+        >{{ link.label }}</a
+      >
       }
     </nav>
-    <span class="availability"><span aria-hidden="true"></span> Available in Auckland, NZ</span>
+    <span class="availability"
+      ><span aria-hidden="true"></span> Available in Auckland, NZ</span
+    >
   </div>
   <div class="scroll-progress" aria-hidden="true"></div>
 </header>
@@ -39,9 +70,18 @@
 <main id="main" class="wrap">
   <section class="hero" id="about" aria-labelledby="hero-title" tabindex="-1">
     <div class="hero-copy">
-      <p class="name-tag"><span class="cyan" aria-hidden="true">//</span> Sangay Thinley</p>
-      <h1 id="hero-title">Web Developer <span class="cyan">&amp;</span> Cybersecurity Analyst</h1>
-      <p class="intro">I build full-stack web applications and work on defensive security labs. I hold an <strong>MSc in Cybersecurity</strong> and <strong class="green">CompTIA CySA+</strong>, with hands-on work in SIEM investigation, network intrusion detection and Angular applications.</p>
+      <p class="name-tag">
+        <span class="cyan" aria-hidden="true">//</span> Sangay Thinley
+      </p>
+      <h1 id="hero-title">
+        Web Developer <span class="cyan">&amp;</span> Cybersecurity Analyst
+      </h1>
+      <p class="intro">
+        I build full-stack web applications and work on defensive security labs.
+        I hold an <strong>MSc in Cybersecurity</strong> and
+        <strong class="green">CompTIA CySA+</strong>, with hands-on work in SIEM
+        investigation, network intrusion detection and Angular applications.
+      </p>
       <div class="actions">
         <a class="button primary" href="#projects">View Projects &amp; Labs</a>
         <a class="button panel" href="#contact">Get in Touch</a>
@@ -50,45 +90,92 @@
 
     <section class="terminal" aria-labelledby="terminal-title">
       <div class="terminal-bar">
-        <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="terminal-title"><span class="cyan" aria-hidden="true">&gt;<span class="terminal-caret">_</span></span> guest&#64;codeczeus-sec:~</span>
+        <span class="terminal-dots" aria-hidden="true"
+          ><i></i><i></i><i></i
+        ></span>
+        <span id="terminal-title"
+          ><span class="cyan" aria-hidden="true"
+            >&gt;<span class="terminal-caret">_</span></span
+          >
+          guest&#64;codeczeus-sec:~</span
+        >
       </div>
       <div class="terminal-controls" role="group" aria-label="Quick commands">
         @for (command of quickCommands; track command) {
-          <button type="button" (click)="runCommand(command, terminalOutput)">{{ command }}</button>
+        <button type="button" (click)="runCommand(command, terminalOutput)">
+          {{ command }}
+        </button>
         }
       </div>
       <div class="terminal-screen">
-        <div #terminalOutput class="terminal-output" role="log" aria-label="Terminal output" aria-relevant="additions text" tabindex="0">
-          <p class="green">Welcome to the ST portfolio terminal.</p>
+        <div
+          #terminalOutput
+          class="terminal-output"
+          role="log"
+          aria-label="Terminal output"
+          aria-relevant="additions text"
+          tabindex="0"
+        >
+          <p class="green">Portfolio terminal.</p>
           <p>Type <code>help</code> to list commands.</p>
-          <p id="terminal-search-hint">Google Search CLI enabled. Try <code>google &lt;query&gt;</code>.</p>
+          <p id="terminal-search-hint">
+            Google Search CLI enabled. Try <code>google &lt;query&gt;</code>.
+          </p>
           @for (entry of terminalHistory(); track entry.id) {
-            <div class="terminal-entry">
-              <p><span class="green">guest&#64;codeczeus:~$</span> {{ entry.command }}</p>
-              <div class="terminal-response" [class.terminal-error]="entry.error">
-                <p>{{ entry.response }}</p>
-                @if (entry.results?.length) {
-                  <ol class="terminal-results" aria-label="Google search results">
-                    @for (result of entry.results; track result.href) {
-                      <li>
-                        <a class="terminal-link" [href]="result.href" target="_blank" rel="noopener noreferrer">{{ result.title }}</a>
-                        <span class="terminal-result-host">{{ result.hostname }}</span>
-                        @if (result.snippet) { <p>{{ result.snippet }}</p> }
-                      </li>
-                    }
-                  </ol>
+          <div class="terminal-entry">
+            <p>
+              <span class="green">guest&#64;codeczeus:~$</span> {{ entry.command
+              }}
+            </p>
+            <div class="terminal-response" [class.terminal-error]="entry.error">
+              <p>{{ entry.response }}</p>
+              @if (entry.results?.length) {
+              <ol class="terminal-results" aria-label="Google search results">
+                @for (result of entry.results; track result.href) {
+                <li>
+                  <a
+                    class="terminal-link"
+                    [href]="result.href"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >{{ result.title }}</a
+                  >
+                  <span class="terminal-result-host"
+                    >{{ result.hostname }}</span
+                  >
+                  @if (result.snippet) {
+                  <p>{{ result.snippet }}</p>
+                  }
+                </li>
                 }
-              </div>
+              </ol>
+              }
             </div>
+          </div>
           }
         </div>
       </div>
-      <form class="terminal-form" (submit)="submitCommand($event, terminalInput, terminalOutput)">
-        <label for="terminal-input"><span aria-hidden="true">guest&#64;codeczeus:~$</span></label>
-        <input #terminalInput id="terminal-input" type="text" aria-label="Terminal command" aria-describedby="terminal-search-hint"
-          autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256" placeholder="Type a command"
-          (input)="resetHistoryCursor()" (keydown)="handleTerminalKey($event, terminalInput)">
+      <form
+        class="terminal-form"
+        (submit)="submitCommand($event, terminalInput, terminalOutput)"
+      >
+        <label for="terminal-input"
+          ><span aria-hidden="true">guest&#64;codeczeus:~$</span></label
+        >
+        <input
+          #terminalInput
+          id="terminal-input"
+          type="text"
+          aria-label="Terminal command"
+          aria-describedby="terminal-search-hint"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          maxlength="256"
+          placeholder="Type a command"
+          (input)="resetHistoryCursor()"
+          (keydown)="handleTerminalKey($event, terminalInput)"
+        />
         <button type="submit" class="terminal-run">Run</button>
       </form>
     </section>
@@ -96,123 +183,217 @@
 
   <ul class="credentials" aria-label="Career highlights">
     @for (item of credentials; track item.title) {
-      <li #reveal class="panel highlight" [attr.data-tone]="item.tone">
-        <span class="highlight-icon" aria-hidden="true">{{ item.symbol }}</span>
-        <div>
-          <div class="kicker">{{ item.label }}</div>
-          <strong>{{ item.title }}</strong>
-          <p>{{ item.description }}</p>
-        </div>
-      </li>
+    <li #reveal class="panel highlight" [attr.data-tone]="item.tone">
+      <span class="highlight-icon" aria-hidden="true">{{ item.symbol }}</span>
+      <div>
+        <div class="kicker">{{ item.label }}</div>
+        <strong>{{ item.title }}</strong>
+        <p>{{ item.description }}</p>
+      </div>
+    </li>
     }
   </ul>
 
-  <section id="projects" class="section" aria-labelledby="projects-title" tabindex="-1">
+  <section
+    id="projects"
+    class="section"
+    aria-labelledby="projects-title"
+    tabindex="-1"
+  >
     <div #reveal class="section-heading">
       <h2 id="projects-title">Projects &amp; Security Labs</h2>
       <div class="filters" role="group" aria-label="Filter projects">
         @for (filter of filters; track filter.id) {
-          <button class="filter" type="button" [attr.aria-pressed]="selectedCategory() === filter.id"
-            (click)="selectedCategory.set(filter.id)">{{ filter.label }}</button>
+        <button
+          class="filter"
+          type="button"
+          [attr.aria-pressed]="selectedCategory() === filter.id"
+          (click)="selectedCategory.set(filter.id)"
+        >
+          {{ filter.label }}
+        </button>
         }
       </div>
     </div>
     <div class="project-grid">
       @for (project of visibleProjects(); track project.id) {
-        <article #reveal class="panel project-card" (click)="openProject(project, projectDialog, inspectDetails)">
-          <span class="project-type" [attr.data-tone]="project.category === 'web' ? 'cyan' : project.type === 'MSc dissertation' ? 'purple' : 'green'">{{ project.type }}</span>
-          <h3>{{ project.title }}</h3>
-          <p>{{ project.summary }}</p>
-          <ul class="tags" aria-label="Technologies">
-            @for (tag of project.stack; track tag) { <li>{{ tag }}</li> }
-          </ul>
-          <div class="project-actions">
-            <button #inspectDetails class="text-button" type="button" aria-haspopup="dialog"
-              [attr.aria-label]="'Inspect details for ' + project.title">Inspect Details</button>
-          </div>
-        </article>
+      <article
+        #reveal
+        class="panel project-card"
+        (click)="openProject(project, projectDialog, inspectDetails)"
+      >
+        <span
+          class="project-type"
+          [attr.data-tone]="project.category === 'web' ? 'cyan' : project.type === 'MSc dissertation' ? 'purple' : 'green'"
+          >{{ project.type }}</span
+        >
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.summary }}</p>
+        <ul class="tags" aria-label="Technologies">
+          @for (tag of project.stack; track tag) {
+          <li>{{ tag }}</li>
+          }
+        </ul>
+        <div class="project-actions">
+          <button
+            #inspectDetails
+            class="text-button"
+            type="button"
+            aria-haspopup="dialog"
+            [attr.aria-label]="'Inspect details for ' + project.title"
+          >
+            Inspect Details
+          </button>
+        </div>
+      </article>
       }
     </div>
   </section>
 
-  <section id="stack" class="section" aria-labelledby="stack-title" tabindex="-1">
+  <section
+    id="stack"
+    class="section"
+    aria-labelledby="stack-title"
+    tabindex="-1"
+  >
     <h2 #reveal id="stack-title">Tech Stack &amp; Tools</h2>
     <div class="stack-grid">
       @for (group of stack; track group.title) {
-        <article #reveal class="panel stack-card" [attr.data-tone]="group.tone">
-          <h3><span class="highlight-icon" aria-hidden="true">{{ group.symbol }}</span>{{ group.title }}</h3>
-          <ul class="tags">
-            @for (tool of group.tools; track tool) { <li>{{ tool }}</li> }
-          </ul>
-        </article>
+      <article #reveal class="panel stack-card" [attr.data-tone]="group.tone">
+        <h3>
+          <span class="highlight-icon" aria-hidden="true"
+            >{{ group.symbol }}</span
+          >{{ group.title }}
+        </h3>
+        <ul class="tags">
+          @for (tool of group.tools; track tool) {
+          <li>{{ tool }}</li>
+          }
+        </ul>
+      </article>
       }
     </div>
   </section>
 
-  <section id="experience" class="section divided" aria-labelledby="experience-title" tabindex="-1">
+  <section
+    id="experience"
+    class="section divided"
+    aria-labelledby="experience-title"
+    tabindex="-1"
+  >
     <h2 #reveal id="experience-title">Experience &amp; Education</h2>
-    <h3 #reveal id="work-history-title" class="history-heading">Work Experience</h3>
+    <h3 #reveal id="work-history-title" class="history-heading">
+      Work Experience
+    </h3>
     <ol class="timeline" aria-labelledby="work-history-title">
       @for (entry of experience; track entry.title) {
-        <li #reveal [attr.data-tone]="entry.tone">
-          <article class="panel timeline-card">
-            <div class="timeline-heading"><h4>{{ entry.title }}</h4><span class="project-type">{{ entry.detail }}</span></div>
-            <p class="organisation">{{ entry.organisation }}</p>
-            <p>{{ entry.description }}</p>
-          </article>
-        </li>
+      <li #reveal [attr.data-tone]="entry.tone">
+        <article class="panel timeline-card">
+          <div class="timeline-heading">
+            <h4>{{ entry.title }}</h4>
+            <span class="project-type">{{ entry.detail }}</span>
+          </div>
+          <p class="organisation">{{ entry.organisation }}</p>
+          <p>{{ entry.description }}</p>
+        </article>
+      </li>
       }
     </ol>
     <h3 #reveal id="education-title" class="history-heading">Education</h3>
     <ol class="timeline" aria-labelledby="education-title">
       @for (entry of education; track entry.qualification) {
-        <li #reveal data-tone="green">
-          <article class="panel timeline-card">
-            <div class="timeline-heading"><h4>{{ entry.qualification }}</h4><span class="project-type">{{ entry.detail }}</span></div>
-          </article>
-        </li>
+      <li #reveal data-tone="green">
+        <article class="panel timeline-card">
+          <div class="timeline-heading">
+            <h4>{{ entry.qualification }}</h4>
+            <span class="project-type">{{ entry.detail }}</span>
+          </div>
+        </article>
+      </li>
       }
     </ol>
   </section>
 
-  <section id="blog" class="section divided" aria-labelledby="blog-title" tabindex="-1">
+  <section
+    id="blog"
+    class="section divided"
+    aria-labelledby="blog-title"
+    tabindex="-1"
+  >
     <h2 #reveal id="blog-title">Blog</h2>
     <div class="blog-grid">
       @for (post of blogPosts; track post.slug) {
-        <article #reveal class="panel blog-card">
-          <a [href]="post.href" [attr.aria-labelledby]="'blog-post-' + post.slug">
-            @if (post.cover) {
-              <img [src]="post.cover" [alt]="post.coverAlt" loading="lazy" decoding="async">
-            }
-            <div class="blog-card-copy">
-              <time [attr.datetime]="post.date">{{ post.dateLabel }}</time>
-              <h3 [id]="'blog-post-' + post.slug">{{ post.title }}</h3>
-              <p>{{ post.summary }}</p>
-            </div>
-          </a>
-        </article>
+      <article #reveal class="panel blog-card">
+        <a [href]="post.href" [attr.aria-labelledby]="'blog-post-' + post.slug">
+          @if (post.cover) {
+          <img
+            [src]="post.cover"
+            [alt]="post.coverAlt"
+            loading="lazy"
+            decoding="async"
+          />
+          }
+          <div class="blog-card-copy">
+            <time [attr.datetime]="post.date">{{ post.dateLabel }}</time>
+            <h3 [id]="'blog-post-' + post.slug">{{ post.title }}</h3>
+            <p>{{ post.summary }}</p>
+          </div>
+        </a>
+      </article>
       } @empty {
-        <p class="muted">No posts yet.</p>
+      <p class="muted">No posts yet.</p>
       }
     </div>
   </section>
 
-  <section id="contact" class="section divided contact" aria-labelledby="contact-title" tabindex="-1">
+  <section
+    id="contact"
+    class="section divided contact"
+    aria-labelledby="contact-title"
+    tabindex="-1"
+  >
     <div #reveal>
       <h2 id="contact-title">Get in Touch</h2>
-      <p>Based in Auckland, New Zealand. Open to security operations, cybersecurity analyst and web development roles.</p>
+      <p>
+        Based in Auckland, New Zealand. Open to security operations,
+        cybersecurity analyst and web development roles.
+      </p>
     </div>
     <div #reveal class="contact-actions">
       <a class="button panel" href="https://github.com/codecZE">
-        <img class="contact-icon" src="icons/github.svg" alt="" width="22" height="22">
+        <img
+          class="contact-icon"
+          src="icons/github.svg"
+          alt=""
+          width="22"
+          height="22"
+          loading="lazy"
+          decoding="async"
+        />
         GitHub
       </a>
       <a class="button panel" href="https://www.linkedin.com/in/sangay-t">
-        <img class="contact-icon" src="icons/linkedin.png" alt="" width="22" height="22">
+        <img
+          class="contact-icon"
+          src="icons/linkedin.png"
+          alt=""
+          width="22"
+          height="22"
+          loading="lazy"
+          decoding="async"
+        />
         LinkedIn
       </a>
       <a class="button panel" href="mailto:sangay.pr@gmail.com">
-        <img class="contact-icon" src="icons/gmail.png" alt="" width="22" height="22">
+        <img
+          class="contact-icon"
+          src="icons/gmail.png"
+          alt=""
+          width="22"
+          height="22"
+          loading="lazy"
+          decoding="async"
+        />
         Email me
       </a>
     </div>
@@ -220,28 +401,42 @@
 </main>
 
 <footer class="site-footer">
-  <div #reveal class="wrap footer-row"><span>© Sangay Thinley</span><a href="#about">Back to top</a></div>
+  <div #reveal class="wrap footer-row">
+    <span>© Sangay Thinley</span><a href="#about">Back to top</a>
+  </div>
 </footer>
 
-<dialog #projectDialog class="project-dialog panel" aria-labelledby="dialog-title" closedby="any"
-  (pointerdown)="handleProjectBackdrop($event, projectDialog)" (click)="handleProjectBackdrop($event, projectDialog)"
-  (close)="selectedProject.set(null)">
+<dialog
+  #projectDialog
+  class="project-dialog panel"
+  aria-labelledby="dialog-title"
+  closedby="any"
+  (pointerdown)="handleProjectBackdrop($event, projectDialog)"
+  (click)="handleProjectBackdrop($event, projectDialog)"
+  (close)="selectedProject.set(null)"
+>
   @if (selectedProject(); as project) {
-    <p class="kicker cyan">{{ project.type }}</p>
-    <h2 id="dialog-title">{{ project.title }}</h2>
-    <p>{{ project.summary }}</p>
-    <h3>Architecture</h3>
-    <p>{{ project.architecture }}</p>
-    <h3>What I did</h3>
-    <ul>
-      @for (item of project.work; track item) { <li>{{ item }}</li> }
-    </ul>
-    <h3>Outcome</h3>
-    <p>{{ project.outcome }}</p>
-    <h3>Technologies used</h3>
-    <ul class="tags">
-      @for (tag of project.stack; track tag) { <li>{{ tag }}</li> }
-    </ul>
+  <p class="kicker cyan">{{ project.type }}</p>
+  <h2 id="dialog-title">{{ project.title }}</h2>
+  <p>{{ project.summary }}</p>
+  <h3>Architecture</h3>
+  <p>{{ project.architecture }}</p>
+  <h3>What I did</h3>
+  <ul>
+    @for (item of project.work; track item) {
+    <li>{{ item }}</li>
+    }
+  </ul>
+  <h3>Outcome</h3>
+  <p>{{ project.outcome }}</p>
+  <h3>Technologies used</h3>
+  <ul class="tags">
+    @for (tag of project.stack; track tag) {
+    <li>{{ tag }}</li>
+    }
+  </ul>
   }
-  <form class="dialog-controls" method="dialog"><button autofocus class="button panel">Close details</button></form>
+  <form class="dialog-controls" method="dialog">
+    <button autofocus class="button panel">Close details</button>
+  </form>
 </dialog>

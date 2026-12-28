@@ -15,6 +15,8 @@ export function animateNetwork(canvas: HTMLCanvasElement): () => void {
   const listeners = new AbortController();
   const options = { passive: true, signal: listeners.signal };
   const pointer = { x: 0, y: 0, active: false };
+  const glowRadius = 155;
+  let cursorGlow: { x: number; y: number; gradient: CanvasGradient } | undefined;
   let nodes: NetworkNode[] = [];
   let width = 0;
   let height = 0;
@@ -29,16 +31,19 @@ export function animateNetwork(canvas: HTMLCanvasElement): () => void {
     elapsedTime += seconds;
     context.clearRect(0, 0, width, height);
     const linkRange = width < 600 ? 95 : 140;
+    const linkRangeSquared = linkRange * linkRange;
     const cursorX = pointer.x - left;
     const cursorY = pointer.y - top;
     context.lineWidth = 0.65;
 
     if (pointer.active) {
-      const glowRadius = 155;
-      const glow = context.createRadialGradient(cursorX, cursorY, 0, cursorX, cursorY, glowRadius);
-      glow.addColorStop(0, 'rgba(34, 211, 238, 0.13)');
-      glow.addColorStop(1, 'rgba(34, 211, 238, 0)');
-      context.fillStyle = glow;
+      if (!cursorGlow || cursorGlow.x !== cursorX || cursorGlow.y !== cursorY) {
+        const gradient = context.createRadialGradient(cursorX, cursorY, 0, cursorX, cursorY, glowRadius);
+        gradient.addColorStop(0, 'rgba(34, 211, 238, 0.13)');
+        gradient.addColorStop(1, 'rgba(34, 211, 238, 0)');
+        cursorGlow = { x: cursorX, y: cursorY, gradient };
+      }
+      context.fillStyle = cursorGlow.gradient;
       context.fillRect(cursorX - glowRadius, cursorY - glowRadius, glowRadius * 2, glowRadius * 2);
     }
 
@@ -47,13 +52,16 @@ export function animateNetwork(canvas: HTMLCanvasElement): () => void {
       node.y = (node.y + node.vy * seconds + height) % height;
     }
 
-    for (const [index, node] of nodes.entries()) {
+    for (let index = 0; index < nodes.length; index++) {
+      const node = nodes[index];
       for (let otherIndex = index + 1; otherIndex < nodes.length; otherIndex++) {
         const other = nodes[otherIndex];
-        const distance = Math.hypot(node.x - other.x, node.y - other.y);
-        if (distance >= linkRange) continue;
+        const dx = node.x - other.x;
+        const dy = node.y - other.y;
+        const distanceSquared = dx * dx + dy * dy;
+        if (distanceSquared >= linkRangeSquared) continue;
 
-        const strength = 1 - distance / linkRange;
+        const strength = 1 - Math.sqrt(distanceSquared) / linkRange;
         context.strokeStyle = `rgba(56, 189, 248, ${0.38 * strength})`;
         context.beginPath();
         context.moveTo(node.x, node.y);
@@ -110,6 +118,7 @@ export function animateNetwork(canvas: HTMLCanvasElement): () => void {
     canvas.width = pixelWidth;
     canvas.height = pixelHeight;
     context.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+    cursorGlow = undefined;
 
     const count = Math.min(64, Math.max(22, Math.round(width * height / 17_000)));
     nodes = Array.from({ length: count }, () => ({
